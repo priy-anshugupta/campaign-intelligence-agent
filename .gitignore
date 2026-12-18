@@ -14,3 +14,4 @@
 /code/tests/*
 !/code/tests/*.py
 !/.gitattributes
+!/DECISION.md
