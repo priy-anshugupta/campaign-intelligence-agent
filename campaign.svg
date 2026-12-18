@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Campaign Intelligence Agent</title>
+  <desc id="desc">HackerRank Orchestrate. Ranked 42 of 4,448, top 1 percent. Score 81.5 out of 100.</desc>
+  <defs>
+    <radialGradient id="light" cx="83%" cy="50%" r="65%">
+      <stop stop-color="#114c40"/><stop offset="1" stop-color="#08151c"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#8afdd7" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="22" fill="url(#light)"/>
+  <rect x="700" width="500" height="360" rx="22" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <g fill="#66f6bc">
+      <path d="M60 64V51h7v13zm12 0V43h7v21zm12 0V36h7v28z"/>
+      <text x="108" y="62" font-size="20" letter-spacing="3">HACKERRANK ORCHESTRATE</text>
+    </g>
+    <text x="55" y="157" font-size="84" letter-spacing="-3" fill="#f6fbff">Campaign</text>
+    <text x="55" y="241" font-size="84" letter-spacing="-3" fill="#f6fbff">Intelligence <tspan fill="#66f6bc">Agent</tspan></text>
+    <text x="60" y="311" font-size="26" font-weight="normal" fill="#c1d5db">Are the Campaigns Working?</text>
+    <path d="M436 289v26" stroke="#578489" stroke-width="2"/>
+    <text x="464" y="311" font-size="25" fill="#f6fbff">81.5 / 100</text>
+    <g transform="translate(988 180)" text-anchor="middle">
+      <circle r="152" fill="#081c21" stroke="#387768"/>
+      <g stroke="#63eab5" stroke-width="2">
+    <path transform="rotate(0)" d="M0 -127V-140"/>
+    <path transform="rotate(5.625)" d="M0 -133V-140"/>
+    <path transform="rotate(11.25)" d="M0 -133V-140"/>
+    <path transform="rotate(16.875)" d="M0 -133V-140"/>
+    <path transform="rotate(22.5)" d="M0 -127V-140"/>
+    <path transform="rotate(28.125)" d="M0 -133V-140"/>
+    <path transform="rotate(33.75)" d="M0 -133V-140"/>
+    <path transform="rotate(39.375)" d="M0 -133V-140"/>
+    <path transform="rotate(45)" d="M0 -127V-140"/>
+    <path transform="rotate(50.625)" d="M0 -133V-140"/>
+    <path transform="rotate(56.25)" d="M0 -133V-140"/>
+    <path transform="rotate(61.875)" d="M0 -133V-140"/>
+    <path transform="rotate(67.5)" d="M0 -127V-140"/>
+    <path transform="rotate(73.125)" d="M0 -133V-140"/>
+    <path transform="rotate(78.75)" d="M0 -133V-140"/>
+    <path transform="rotate(84.375)" d="M0 -133V-140"/>
+    <path transform="rotate(90)" d="M0 -127V-140"/>
+    <path transform="rotate(95.625)" d="M0 -133V-140"/>
+    <path transform="rotate(101.25)" d="M0 -133V-140"/>
+    <path transform="rotate(106.875)" d="M0 -133V-140"/>
+    <path transform="rotate(112.5)" d="M0 -127V-140"/>
+    <path transform="rotate(118.125)" d="M0 -133V-140"/>
+    <path transform="rotate(123.75)" d="M0 -133V-140"/>
+    <path transform="rotate(129.375)" d="M0 -133V-140"/>
+    <path transform="rotate(135)" d="M0 -127V-140"/>
+    <path transform="rotate(140.625)" d="M0 -133V-140"/>
+    <path transform="rotate(146.25)" d="M0 -133V-140"/>
+    <path transform="rotate(151.875)" d="M0 -133V-140"/>
+    <path transform="rotate(157.5)" d="M0 -127V-140"/>
+    <path transform="rotate(163.125)" d="M0 -133V-140"/>
+    <path transform="rotate(168.75)" d="M0 -133V-140"/>
+    <path transform="rotate(174.375)" d="M0 -133V-140"/>
+    <path transform="rotate(180)" d="M0 -127V-140"/>
+    <path transform="rotate(185.625)" d="M0 -133V-140"/>
+    <path transform="rotate(191.25)" d="M0 -133V-140"/>
+    <path transform="rotate(196.875)" d="M0 -133V-140"/>
+    <path transform="rotate(202.5)" d="M0 -127V-140"/>
+    <path transform="rotate(208.125)" d="M0 -133V-140"/>
+    <path transform="rotate(213.75)" d="M0 -133V-140"/>
+    <path transform="rotate(219.375)" d="M0 -133V-140"/>
+    <path transform="rotate(225)" d="M0 -127V-140"/>
+    <path transform="rotate(230.625)" d="M0 -133V-140"/>
+    <path transform="rotate(236.25)" d="M0 -133V-140"/>
+    <path transform="rotate(241.875)" d="M0 -133V-140"/>
+    <path transform="rotate(247.5)" d="M0 -127V-140"/>
+    <path transform="rotate(253.125)" d="M0 -133V-140"/>
+    <path transform="rotate(258.75)" d="M0 -133V-140"/>
+    <path transform="rotate(264.375)" d="M0 -133V-140"/>
+    <path transform="rotate(270)" d="M0 -127V-140"/>
+    <path transform="rotate(275.625)" d="M0 -133V-140"/>
+    <path transform="rotate(281.25)" d="M0 -133V-140"/>
+    <path transform="rotate(286.875)" d="M0 -133V-140"/>
+    <path transform="rotate(292.5)" d="M0 -127V-140"/>
+    <path transform="rotate(298.125)" d="M0 -133V-140"/>
+    <path transform="rotate(303.75)" d="M0 -133V-140"/>
+    <path transform="rotate(309.375)" d="M0 -133V-140"/>
+    <path transform="rotate(315)" d="M0 -127V-140"/>
+    <path transform="rotate(320.625)" d="M0 -133V-140"/>
+    <path transform="rotate(326.25)" d="M0 -133V-140"/>
+    <path transform="rotate(331.875)" d="M0 -133V-140"/>
+    <path transform="rotate(337.5)" d="M0 -127V-140"/>
+    <path transform="rotate(343.125)" d="M0 -133V-140"/>
+    <path transform="rotate(348.75)" d="M0 -133V-140"/>
+    <path transform="rotate(354.375)" d="M0 -133V-140"/>
+      </g>
+      <circle r="118" fill="none" stroke="#387768"/>
+      <text y="-57" font-size="20" letter-spacing="3" fill="#66f6bc">TOP 1%</text>
+      <text y="30" font-size="94" letter-spacing="-4" fill="white">#42</text>
+      <text y="73" font-size="20" letter-spacing="2" fill="#bdd8d5">OF 4,448</text>
+    </g>
+  </g>
+</svg>

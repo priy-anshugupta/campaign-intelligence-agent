@@ -1,67 +1,93 @@
-# Campaign Intelligence Agent
+<h1 align="center"><img src="campaign.svg" width="100%" alt="Campaign Intelligence Agent — HackerRank Orchestrate · #42 of 4,448 · Top 1% · 81.5/100"></h1>
 
-**HackerRank Orchestrate · Are the Campaigns Working?**
+<p align="center"><strong>Which ads should get the next dollar, and when should the budget stay put?</strong></p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
+  <a href="DECISION.md">Worked example</a> &nbsp; · &nbsp;
+  <a href="#architecture">Architecture</a> &nbsp; · &nbsp;
+  <a href="#results">Results</a> &nbsp; · &nbsp;
+  <a href="code/README.md">Run guide</a>
+</p>
 
-**Ranked #42 out of 4,448 · Top 1% · 81.5/100**
+This Python agent gives campaign managers a spending plan for each market, the records behind each decision and the conditions for releasing any money held back. It uses only evidence available at the request’s `as_of` cutoff.
 
-Which ads should get the next dollar? This Python agent turns campaign briefs, delivery records, creative assets and incomplete outcome reports into a spending plan. Each recommendation names what to fund, how much to hold and what evidence could change the decision.
+## Why the cheaper ad didn’t get the $140
 
-[Quick start](#quick-start) · [Worked example](DECISION.md) · [Run guide](code/README.md) · [Evaluation](#evaluation)
+In [case 643](DECISION.md), the Spanish ad delivered a qualifying outcome for **$4.02**. The English ad cost **$8.05**. The Spanish ad looked like the winner until the agent checked the routing audit.
 
-> **A cheaper ad can still be a bad booking.** In one campaign, the Spanish ad cost $4.02 per outcome against $8.05 for the English ad. Two unresolved checkouts could push the routing error rate to 3%, above a 2% limit. The agent held all $140. [See the three possible outcomes →](DECISION.md)
+| What the audit showed | What it meant for the booking |
+| --- | --- |
+| 1 misroute in 98 reviewed checkouts | 2 of the original 100 were still unresolved. |
+| 2% maximum error rate | Only one more misroute could fit under the cap. |
+| 3% worst case | The booking required the whole cohort to pass even in the worst case. |
 
-## Competition results
+**Decision · $0 booked, $140 held.** The agent would reconsider once the audit established that at most one of the two remaining checkouts was misrouted. [Follow the calculation →](DECISION.md)
 
-| AI interview | Output CSV | Code ZIP | Chat transcript | Final score |
-| :---: | :---: | :---: | :---: | :---: |
-| 27.0 / 30 | 24.8 / 30 | 20.7 / 30 | 9.1 / 10 | **81.5 / 100** |
-
-## How a decision is made
+## Architecture
 
 ```mermaid
-flowchart LR
-    A[Campaign request] --> B[Evidence at cutoff]
-    B --> C[Creative inspection]
-    B --> D[Allocation policy]
+flowchart TD
+    A[Campaign brief and dated records] --> B[Evidence available at cutoff]
+    B --> C[Inspect images and video frames]
+    B --> D[Compute metrics and enforce caps]
     C --> D
-    D --> E[Plan writer]
-    E --> F[Semantic review]
-    F --> G[Mechanical audit]
-    H[(Source records)] --> B
-    H --> G
-    G --> I[CSV and reports]
+    D --> E[Write plan and review claims]
+    A --> F[Recalculate from source records]
+    E --> F
+    F --> G[Allocation CSV, traces and reports]
 ```
 
-1. **Reconstruct the decision date.** The [source loader](code/sources.py) reads eight SQLite databases, filters records by publication and effective dates, and separates comparison evidence from eligible inventory.
-2. **Check what viewers saw.** [Media inspection](code/media.py) uses OpenCV to extract frames from played windows. The agent checks placement requirements against the relevant creative.
-3. **Account for every dollar.** The [policy](code/policy.py) computes metrics and applies eligibility rules, shared caps and pending-outcome limits. It keeps completed A/B findings separate from proposed experiments.
-4. **Explain and verify.** The [agent](code/agent.py) gives the writer a funding ledger and checks its claims. A separate [auditor](code/evaluation/audit.py) queries original records to verify calculations, evidence references and allocations.
+| Stage | Responsibility | Source |
+| --- | --- | --- |
+| Evidence | Query eight SQLite databases and enforce publication and effective dates. | [Sources](code/sources.py) |
+| Creative review | Use OpenCV to sample the video windows viewers actually saw. Check the placement terms. | [Media](code/media.py) |
+| Allocation | Apply shared caps and quality limits. Separate completed A/B findings from proposed tests. | [Policy](code/policy.py) |
+| Writing | Give the model a funding ledger and verify claims against the resulting decisions. | [Agent](code/agent.py) · [Claims](code/claims.py) |
+| Evaluation | Recalculate metrics, check eligibility and reconcile allocations against original records. | [Auditor](code/evaluation/audit.py) |
 
 ## Quick start
 
-Use Python 3.11+ and the original [HackerRank challenge dataset](https://github.com/interviewstreet/hackerrank-orchestrate-december26). Access to the starter repository may be required. Place `dataset/` beside `code/` after cloning. The dataset, credentials and generated submission artifacts stay local.
+Use **Python 3.11+**. The offline run requires the original [HackerRank dataset](https://github.com/interviewstreet/hackerrank-orchestrate-december26) and **no API key**. Access to the starter repository may be restricted.
 
 ```sh
 git clone https://github.com/priy-anshugupta/campaign-intelligence-agent.git
 cd campaign-intelligence-agent
 python -m pip install -r code/requirements.txt
+```
 
-# After adding dataset/ at the repository root
+Place `dataset/` alongside `code/`, then run the tests and simulated pipeline.
+
+```sh
 python -B -m unittest discover code/tests
 python code/main.py --mock
 ```
 
-The offline run needs no API key. For a paid pilot, see the [live setup and spending controls](code/README.md#live-runs-incur-api-charges).
+Inspect `.runs/mock/` for plans, traces and reports. For a paid pilot, follow the [live setup and spending controls](code/README.md#live-runs-incur-api-charges). Credentials, data and generated outputs stay outside Git.
 
-## Evaluation
+## Results
+
+**HackerRank Orchestrate · Are the Campaigns Working?**
+
+Ranked **42nd of 4,448** participants, in the **top 1%**.
+
+| AI interview | Output CSV | Code ZIP | Chat transcript | Final score |
+| :---: | :---: | :---: | :---: | :---: |
+| 27.0 / 30 | 24.8 / 30 | 20.7 / 30 | 9.1 / 10 | **81.5 / 100** |
+
+### Internal evaluation
 
 | Check | Result |
 | --- | --- |
-| Local regression suite | 54 tests passed |
+| Submitted live run | **500 plans** · 464 PASS · 36 REVIEW · 0 mechanical failures |
+| Regression suite | 54 tests passed |
 | Offline coverage | 37 worked samples and 500 scored requests |
-| Deliberately corrupted plans | 36 of 36 detected |
-| Submitted live run | 464 PASS · 36 REVIEW · 0 mechanical failures |
+| [Deliberately corrupted plans](code/evaluation/mutations.py) | 36 of 36 detected |
 
-The submitted run used `gpt-6-luna` on Flex. The local usage report recorded 2,920 calls and 15,795,936 tokens. Metered usage cost an estimated **$1.21**. Twenty attempts lacked usage data, so the final bill may differ.
+**Where judgment still matters.** The writer and semantic reviewer use the same model and can repeat the same mistake. Frame sampling can also miss a brief visual cue. A REVIEW flag calls for checking the disputed claim against the records or replaying the relevant footage.
 
-**What a pass means.** The mechanical audit checks the numbers and source links. A separate model pass reviews the explanation and can request one revision. Both passes that generate and review prose use the same model, so they can share a blind spot. Short visual cues can also fall between sampled frames. Review flags identify claims that need examination against the original evidence.
+<details>
+<summary><strong>Model usage and cost</strong></summary>
+
+The submitted run used `gpt-6-luna` on Flex. The usage report recorded 2,920 calls and 15,795,936 tokens. Estimated metered cost was **$1.21**. Twenty attempts lacked usage data, so the final bill may differ.
+
+</details>
