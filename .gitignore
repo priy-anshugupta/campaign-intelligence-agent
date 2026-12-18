@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/README.md
+!/code/
+/code/*
+!/code/*.py
+!/code/README.md
+!/code/requirements.txt
+!/code/config.env.example
+!/code/evaluation/
+/code/evaluation/*
+!/code/evaluation/*.py
+!/code/tests/
+/code/tests/*
+!/code/tests/*.py
+!/.gitattributes
